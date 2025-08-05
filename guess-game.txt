@@ -1,0 +1,66 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main() {
+    srand(time(0));
+
+    const char* country[] = {
+        "Brazil", "Pakistan", "USA", "China", "Japan",
+        "Russia", "Sweden", "Italy", "Germany", "UAE"
+    };
+
+    const char* transports[] = {
+        "Car", "Bus", "Train", "Plane", "Boat",
+        "Scooter", "Cycle", "Truck", "Helicopter", "Submarine"
+    };
+
+    const char* animals[] = {
+        "Tiger", "Elephant", "Dog", "Cat", "Monkey",
+        "Lion", "Deer", "Giraffe", "Zebra", "Horse"
+    };
+
+    const char* buddy[] = {
+        "Best Friend", "Close Friend", "Brother", "Sister", "Ex",
+        "Ex's Best Friend", "Boyfriend", "Girlfriend", "Chai Wala Dost", "Childhood Friend"
+    };
+
+    int userInput1, userInput2, userInput3, userInput4;
+
+    printf("Choose a number between 1 and 10 to travel your favorite country: ");
+    scanf("%d", &userInput1);
+
+    printf("Choose a number between 1 and 10 to get a transport name: ");
+    scanf("%d", &userInput2);
+
+    printf("Choose another number between 1 and 10 to get an animal name: ");
+    scanf("%d", &userInput3);
+
+    printf("With whom are you going? Choose 1 to 10: ");
+    scanf("%d", &userInput4);
+
+    if (userInput1 >= 1 && userInput1 <= 10 &&
+        userInput2 >= 1 && userInput2 <= 10 &&
+        userInput3 >= 1 && userInput3 <= 10 &&
+        userInput4 >= 1 && userInput4 <= 10) {
+
+        int randomIndex1 = rand() % 10;
+        int randomIndex2 = rand() % 10;
+        int randomIndex3 = rand() % 10;
+        int randomIndex4 = rand() % 10;
+
+        printf("\n?? Here is your fun journey plan! ??\n");
+        printf("Country: %s\n", country[randomIndex1]);
+        printf("Transport: %s\n", transports[randomIndex2]);
+        printf("Animal Companion: %s\n", animals[randomIndex3]);
+        printf("Buddy: %s\n", buddy[randomIndex4]);
+
+        printf("\nSummary:\nYou are going to %s in a %s, with a %s, along with your %s!\n",
+               country[randomIndex1], transports[randomIndex2],
+               animals[randomIndex3], buddy[randomIndex4]);
+    } else {
+        printf("? Invalid input! Please enter numbers between 1 and 10 only.\n");
+    }
+
+    return 0;
+}
